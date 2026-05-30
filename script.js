@@ -1,7 +1,8 @@
-// Create stars
+// Create stars (fewer on mobile for performance)
 function createStars() {
     const starsContainer = document.getElementById('stars');
-    const count = 150;
+    const isMobile = window.innerWidth <= 480;
+    const count = isMobile ? 60 : 150;
 
     for (let i = 0; i < count; i++) {
         const star = document.createElement('div');
@@ -102,26 +103,28 @@ document.addEventListener('keydown', (e) => {
 // Init
 createStars();
 
-// Add cursor trail effect
-document.addEventListener('mousemove', (e) => {
-    if (Math.random() > 0.9) {
-        const trail = document.createElement('div');
-        trail.style.cssText = `
-            position: fixed;
-            left: ${e.clientX}px;
-            top: ${e.clientY}px;
-            width: 5px;
-            height: 5px;
-            background: ${Math.random() > 0.5 ? '#9b59b6' : '#ff6b9d'};
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 9998;
-            animation: trailFade 1s forwards;
-        `;
-        document.body.appendChild(trail);
-        setTimeout(() => trail.remove(), 1000);
-    }
-});
+// Add cursor trail effect (desktop only)
+if (window.matchMedia('(hover: hover)').matches) {
+    document.addEventListener('mousemove', (e) => {
+        if (Math.random() > 0.9) {
+            const trail = document.createElement('div');
+            trail.style.cssText = `
+                position: fixed;
+                left: ${e.clientX}px;
+                top: ${e.clientY}px;
+                width: 5px;
+                height: 5px;
+                background: ${Math.random() > 0.5 ? '#9b59b6' : '#ff6b9d'};
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 9998;
+                animation: trailFade 1s forwards;
+            `;
+            document.body.appendChild(trail);
+            setTimeout(() => trail.remove(), 1000);
+        }
+    });
+}
 
 // Add trail fade animation dynamically
 const style = document.createElement('style');
